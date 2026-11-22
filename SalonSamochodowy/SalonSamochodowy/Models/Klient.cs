@@ -22,7 +22,6 @@ namespace SalonSamochodowy.Models
         //[ -]? – opcjonalna spacja lub myślnik
         public string Telefon { get; set; } = null!;
 
-        [Phone]
         [EmailAddress(ErrorMessage = "Podaj poprawny adres e-mail (musi zawierać znak @).")]
         public string? Email { get; set; }
     }
