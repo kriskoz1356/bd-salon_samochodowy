@@ -1,7 +1,13 @@
+using Microsoft.EntityFrameworkCore;
+using SalonSamochodowy.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddDbContext<SalonContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("Default"))); //po³¹czenie
 
 var app = builder.Build();
 
