@@ -1,22 +1,368 @@
 html {
-  font-size: 14px;
+    font-size: 14px;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    html {
+        font-size: 16px;
+    }
 }
 
 html {
-  position: relative;
-  min-height: 100%;
+    position: relative;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    margin: 0;
+    padding: 0;
+    background-color: #fff;
+    color: #2d3436;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== NAVBAR GORNY ===== */
+.navbar-top {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    background-color: #fff;
+    padding: 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.nav-btn {
+    flex: 1;
+    text-align: center;
+    padding: 0.75rem 1.5rem;
+    color: #333;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-right: 1px solid #e0e0e0;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-btn:last-child {
+    border-right: none;
+}
+
+.nav-btn:hover {
+    background-color: #1a1f2e;
+    color: #fff;
+}
+
+/* ===== HERO ===== */
+.hero-section {
+    width: 100%;
+    max-height: 500px;
+    overflow: hidden;
+}
+
+.hero-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    max-height: 500px;
+}
+
+/* ===== SEKCJA OPIS ===== */
+.about-section {
+    display: flex;
+    justify-content: center;
+    padding: 3rem 2rem;
+}
+
+.about-box {
+    background-color: #1a1f2e;
+    color: rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    padding: 2.5rem 3rem;
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+}
+
+.about-text {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* ===== GALERIA ===== */
+.gallery-section {
+    padding: 1rem 2rem 3rem;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 8px;
+    display: block;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* ===== FOOTER ===== */
+.salon-footer {
+    background-color: #1a1f2e;
+    color: rgba(255, 255, 255, 0.6);
+    padding: 1.5rem 0;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+/* ===== STRONY KLIENCI - osobny styl ===== */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-top: 1.5rem;
+}
+
+.page-header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+    color: #1a1f2e;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* ===== TABELA ===== */
+.table-card {
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+    overflow: hidden;
+}
+
+.table-salon {
+    margin-bottom: 0;
+}
+
+.table-salon thead th {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #e9ecef;
+    color: #6b7280;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0.85rem 1rem;
+}
+
+.table-salon tbody td {
+    padding: 0.85rem 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f3f5;
+    font-size: 0.9rem;
+}
+
+.table-salon tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-salon tbody tr:hover {
+    background-color: #f8f9fb;
+}
+
+/* ===== PRZYCISKI AKCJI W TABELI ===== */
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: #6b7280;
+    font-size: 1rem;
+    transition: all 0.15s;
+    text-decoration: none;
+    padding: 0;
+}
+
+.btn-action:hover {
+    background-color: #f1f3f5;
+}
+
+.btn-action.view:hover {
+    color: #3b82f6;
+    background-color: #dbeafe;
+}
+
+.btn-action.edit:hover {
+    color: #d97706;
+    background-color: #fef3c7;
+}
+
+.btn-action.delete:hover {
+    color: #dc2626;
+    background-color: #fee2e2;
+}
+
+/* ===== FORMULARZE ===== */
+.form-card {
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+    padding: 2rem;
+    max-width: 600px;
+}
+
+.form-card .form-label {
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: #4b5563;
+    margin-bottom: 0.35rem;
+}
+
+.form-card .form-control {
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+}
+
+.form-card .form-control:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* ===== KARTA DETALI ===== */
+.detail-card {
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+    padding: 2rem;
+    max-width: 600px;
+}
+
+.detail-card .detail-row {
+    display: flex;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.detail-card .detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-card .detail-label {
+    width: 140px;
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: #6b7280;
+    flex-shrink: 0;
+}
+
+.detail-card .detail-value {
+    font-size: 0.9rem;
+    color: #1a1f2e;
+}
+
+/* ===== ALERT USUWANIA ===== */
+.delete-warning {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    color: #991b1b;
+    font-size: 0.9rem;
+}
+
+/* ===== PRZYCISKI ===== */
+.btn-salon {
+    padding: 0.5rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    text-decoration: none;
+}
+
+.btn-salon.primary {
+    background-color: #3b82f6;
+    color: #fff;
+    border: none;
+}
+
+.btn-salon.primary:hover {
+    background-color: #2563eb;
+    color: #fff;
+}
+
+.btn-salon.secondary {
+    background-color: #fff;
+    color: #4b5563;
+    border: 1px solid #d1d5db;
+}
+
+.btn-salon.secondary:hover {
+    background-color: #f9fafb;
+    border-color: #9ca3af;
+    color: #4b5563;
+}
+
+.btn-salon.danger {
+    background-color: #dc2626;
+    color: #fff;
+    border: none;
+}
+
+.btn-salon.danger:hover {
+    background-color: #b91c1c;
+    color: #fff;
+}
+
+/* ===== FOCUS ===== */
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+/* ===== RESPONSYWNOSC ===== */
+@media (max-width: 768px) {
+    .navbar-top {
+        flex-wrap: wrap;
+    }
+
+    .nav-btn {
+        flex: 1 1 33%;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-box {
+        padding: 1.5rem;
+    }
 }

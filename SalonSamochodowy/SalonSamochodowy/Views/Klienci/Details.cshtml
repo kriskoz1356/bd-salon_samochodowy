@@ -1,42 +1,36 @@
 ﻿@model SalonSamochodowy.Models.Klient
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Szczegóły klienta";
 }
 
-<h1>Details</h1>
-
-<div>
-    <h4>Klient</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Imie)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Imie)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Nazwisko)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Nazwisko)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Telefon)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Telefon)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Email)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Email)
-        </dd>
-    </dl>
+<div class="container">
+<div class="page-header">
+    <h1><i class="ti ti-user"></i> Szczegóły klienta</h1>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+
+<div class="detail-card">
+    <div class="detail-row">
+        <div class="detail-label">Imię</div>
+        <div class="detail-value">@Model.Imie</div>
+    </div>
+    <div class="detail-row">
+        <div class="detail-label">Nazwisko</div>
+        <div class="detail-value">@Model.Nazwisko</div>
+    </div>
+    <div class="detail-row">
+        <div class="detail-label">Telefon</div>
+        <div class="detail-value">@Model.Telefon</div>
+    </div>
+    <div class="detail-row">
+        <div class="detail-label">Email</div>
+        <div class="detail-value">@(Model.Email ?? "—")</div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn-salon primary">
+            <i class="ti ti-edit"></i> Edytuj
+        </a>
+        <a asp-action="Index" class="btn-salon secondary">Powrót do listy</a>
+    </div>
+</div>
 </div>

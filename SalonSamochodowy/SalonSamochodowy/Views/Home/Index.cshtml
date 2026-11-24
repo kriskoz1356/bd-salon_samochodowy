@@ -1,8 +1,32 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Strona główna";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- Hero - duże zdjęcie -->
+<section class="hero-section">
+    <img src="~/images/hero.png" alt="Salon Samochodowy" class="hero-img" />
+</section>
+
+<!-- Opis -->
+<section class="about-section">
+    <div class="about-box">
+        <p class="about-text">
+            Testowa strona
+        </p>
+    </div>
+</section>
+
+<!-- Galeria -->
+<section class="gallery-section">
+    <div class="gallery-grid">
+        <a href="#" class="gallery-item">
+            <img src="~/images/SMA.png" alt="Samochód 1" />
+        </a>
+        <a href="#" class="gallery-item">
+            <img src="~/images/SPA.png" alt="Samochód 2" />
+        </a>
+        <a href="#" class="gallery-item">
+            <img src="~/images/truck.png" alt="Samochód 3" />
+        </a>
+    </div>
+</section>
