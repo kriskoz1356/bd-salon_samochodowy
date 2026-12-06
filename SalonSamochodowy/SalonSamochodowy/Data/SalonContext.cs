@@ -6,6 +6,7 @@ namespace SalonSamochodowy.Data
 {
     public class SalonContext : DbContext
     {
+        public DbSet<SalonSamochodowy.Models.Klient> Klient { get; set; } = default!;
         public SalonContext(DbContextOptions<SalonContext> options)
             : base(options)
         {

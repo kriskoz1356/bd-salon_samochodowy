@@ -1,0 +1,156 @@
+@* @model SalonSamochodowy.Models.Samochod
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Samochod</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Vin" class="control-label"></label>
+                <input asp-for="Vin" class="form-control" />
+                <span asp-validation-for="Vin" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IdModelu" class="control-label"></label>
+                <select asp-for="IdModelu" class ="form-control" asp-items="ViewBag.IdModelu"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="IdSilnika" class="control-label"></label>
+                <select asp-for="IdSilnika" class ="form-control" asp-items="ViewBag.IdSilnika"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="IdStatusu" class="control-label"></label>
+                <select asp-for="IdStatusu" class ="form-control" asp-items="ViewBag.IdStatusu"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="RokProdukcji" class="control-label"></label>
+                <input asp-for="RokProdukcji" class="form-control" />
+                <span asp-validation-for="RokProdukcji" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Kolor" class="control-label"></label>
+                <input asp-for="Kolor" class="form-control" />
+                <span asp-validation-for="Kolor" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Przebieg" class="control-label"></label>
+                <input asp-for="Przebieg" class="form-control" />
+                <span asp-validation-for="Przebieg" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Cena" class="control-label"></label>
+                <input asp-for="Cena" class="form-control" />
+                <span asp-validation-for="Cena" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+} *@
+
+                
+@model SalonSamochodowy.Models.Samochod
+
+@{
+    ViewData["Title"] = "Nowy samochód";
+}
+
+<div class="container">
+    <div class="page-header">
+        <h1><i class="ti ti-car"></i> Nowy samochód</h1>
+    </div>
+
+    <div class="form-card">
+        <p class="text-muted mb-4">Uzupełnij dane samochodu</p>
+
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Vin" class="form-label">VIN</label>
+                    <input asp-for="Vin" class="form-control" />
+                    <span asp-validation-for="Vin" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="IdModelu" class="form-label">Model</label>
+                    <select asp-for="IdModelu" class="form-control" asp-items="ViewBag.IdModelu">
+                        <option value="">Wybierz model</option>
+                    </select>
+                    <span asp-validation-for="IdModelu" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="IdSilnika" class="form-label">Silnik</label>
+                    <select asp-for="IdSilnika" class="form-control" asp-items="ViewBag.IdSilnika">
+                        <option value="">Wybierz silnik</option>
+                    </select>
+                    <span asp-validation-for="IdSilnika" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="IdStatusu" class="form-label">Status</label>
+                    <select asp-for="IdStatusu" class="form-control" asp-items="ViewBag.IdStatusu">
+                        <option value="">Wybierz status</option>
+                    </select>
+                    <span asp-validation-for="IdStatusu" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="RokProdukcji" class="form-label">Rok produkcji</label>
+                    <input asp-for="RokProdukcji" class="form-control" />
+                    <span asp-validation-for="RokProdukcji" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Kolor" class="form-label">Kolor</label>
+                    <input asp-for="Kolor" class="form-control" />
+                    <span asp-validation-for="Kolor" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Przebieg" class="form-label">Przebieg (km)</label>
+                    <input asp-for="Przebieg" class="form-control" />
+                    <span asp-validation-for="Przebieg" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Cena" class="form-label">Cena (zł)</label>
+                    <input asp-for="Cena" class="form-control" />
+                    <span asp-validation-for="Cena" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn-salon primary">
+                    <i class="ti ti-check"></i> Zapisz
+                </button>
+
+                <a asp-action="Index" class="btn-salon secondary">Anuluj</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
