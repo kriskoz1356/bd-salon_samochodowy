@@ -25,28 +25,224 @@ namespace SalonSamochodowy.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("id_klienta");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Email")
-                        .HasColumnType("text");
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("email");
 
                     b.Property<string>("Imie")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("imie");
 
                     b.Property<string>("Nazwisko")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("nazwisko");
 
                     b.Property<string>("Telefon")
-                        .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("nr_tel");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Klienci");
+                    b.ToTable("klient", (string)null);
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.Model", b =>
+                {
+                    b.Property<int>("IdModelu")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id_modelu");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("IdModelu"));
+
+                    b.Property<string>("Nazwa")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("nazwa");
+
+                    b.Property<string>("TypNadwozia")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("typ_nadwozia");
+
+                    b.HasKey("IdModelu");
+
+                    b.ToTable("model", (string)null);
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.Samochod", b =>
+                {
+                    b.Property<int>("IdSamochodu")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id_samochodu");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("IdSamochodu"));
+
+                    b.Property<decimal>("Cena")
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("cena");
+
+                    b.Property<int>("IdModelu")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_modelu");
+
+                    b.Property<int>("IdSilnika")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_silnika");
+
+                    b.Property<int>("IdStatusu")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_statusu");
+
+                    b.Property<string>("Kolor")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("kolor");
+
+                    b.Property<int>("Przebieg")
+                        .HasColumnType("integer")
+                        .HasColumnName("przebieg");
+
+                    b.Property<int>("RokProdukcji")
+                        .HasColumnType("integer")
+                        .HasColumnName("rok_produkcji");
+
+                    b.Property<string>("Vin")
+                        .IsRequired()
+                        .HasMaxLength(17)
+                        .HasColumnType("character varying(17)")
+                        .HasColumnName("vin");
+
+                    b.HasKey("IdSamochodu");
+
+                    b.HasIndex("IdModelu");
+
+                    b.HasIndex("IdSilnika");
+
+                    b.HasIndex("IdStatusu");
+
+                    b.HasIndex("Vin")
+                        .IsUnique();
+
+                    b.ToTable("samochod", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_samochod_cena", "cena >= 0");
+
+                            t.HasCheckConstraint("ck_samochod_przebieg", "przebieg >= 0");
+
+                            t.HasCheckConstraint("ck_samochod_rok", "rok_produkcji BETWEEN 1900 AND 2100");
+                        });
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.Silnik", b =>
+                {
+                    b.Property<int>("IdSilnika")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id_silnika");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("IdSilnika"));
+
+                    b.Property<int>("Moc")
+                        .HasColumnType("integer")
+                        .HasColumnName("moc");
+
+                    b.Property<string>("Paliwo")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("paliwo");
+
+                    b.Property<decimal>("Pojemnosc")
+                        .HasColumnType("numeric(5,2)")
+                        .HasColumnName("pojemnosc");
+
+                    b.Property<string>("SkrzyniaBieg")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("skrzynia_bieg");
+
+                    b.HasKey("IdSilnika");
+
+                    b.ToTable("silnik", (string)null);
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.Status", b =>
+                {
+                    b.Property<int>("IdStatusu")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id_statusu");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("IdStatusu"));
+
+                    b.Property<string>("Nazwa")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("nazwa");
+
+                    b.HasKey("IdStatusu");
+
+                    b.ToTable("status", (string)null);
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.Samochod", b =>
+                {
+                    b.HasOne("SalonSamochodowy.Models.Model", "Model")
+                        .WithMany("Samochody")
+                        .HasForeignKey("IdModelu")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SalonSamochodowy.Models.Silnik", "Silnik")
+                        .WithMany("Samochody")
+                        .HasForeignKey("IdSilnika")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SalonSamochodowy.Models.Status", "Status")
+                        .WithMany("Samochody")
+                        .HasForeignKey("IdStatusu")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Model");
+
+                    b.Navigation("Silnik");
+
+                    b.Navigation("Status");
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.Model", b =>
+                {
+                    b.Navigation("Samochody");
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.Silnik", b =>
+                {
+                    b.Navigation("Samochody");
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.Status", b =>
+                {
+                    b.Navigation("Samochody");
                 });
 #pragma warning restore 612, 618
         }
