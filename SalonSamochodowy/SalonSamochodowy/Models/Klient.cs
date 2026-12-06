@@ -11,5 +11,8 @@
         public string? Telefon { get; set; }
 
         public string? Email { get; set; }
+
+
+        public ICollection<Sprzedaz> Sprzedaze { get; set;} = new List<Sprzedaz>();
     }
 }

@@ -26,5 +26,7 @@ namespace SalonSamochodowy.Models
         public Silnik Silnik { get; set; } = null!;
 
         public Status Status { get; set; } = null!;
+
+        public ICollection<Sprzedaz> Sprzedaze { get; set; } = new List<Sprzedaz>();
     }
 }

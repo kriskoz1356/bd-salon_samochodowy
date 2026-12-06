@@ -17,6 +17,11 @@ namespace SalonSamochodowy.Data
         public DbSet<Status> Statusy => Set<Status>();
         public DbSet<Model> Modele => Set<Model>();
         public DbSet<Silnik> Silniki => Set<Silnik>();
+        public DbSet<Rola> Role => Set<Rola>();
+        public DbSet<Stopien> Stopnie => Set<Stopien>();
+        public DbSet<Pracownik> Pracownicy => Set<Pracownik>();
+        public DbSet<Sprzedaz> Sprzedaze => Set<Sprzedaz>();
+    
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -200,6 +205,115 @@ namespace SalonSamochodowy.Data
                 entity.HasOne(x => x.Status)
                     .WithMany(x => x.Samochody)
                     .HasForeignKey(x => x.IdStatusu)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            //Rola
+
+            modelBuilder.Entity<Rola>(entity =>
+            {
+                entity.ToTable("rola");
+                entity.HasKey(x => x.IdRoli);
+                entity.Property(x => x.IdRoli)
+                    .HasColumnName("id_roli");
+                entity.Property(x => x.Nazwa)
+                    .HasColumnName("nazwa").HasMaxLength(100).IsRequired();
+            });
+
+            // Stopien
+            modelBuilder.Entity<Stopien>(entity =>
+            {
+                entity.ToTable("stopien");
+                entity.HasKey(x => x.IdStopnia);
+                entity.Property(x => x.IdStopnia).HasColumnName("id_stop").ValueGeneratedOnAdd();
+                entity.Property(x => x.Nazwa).HasColumnName("nazwa").HasMaxLength(100).IsRequired();
+            });
+
+            // Pracownik
+            modelBuilder.Entity<Pracownik>(entity =>
+            {
+                entity.ToTable("pracownik");
+                entity.HasKey(x => x.IdPracownika);
+
+                entity.Property(x => x.IdPracownika).HasColumnName("id_prac").ValueGeneratedOnAdd();
+                entity.Property(x => x.IdRoli).HasColumnName("id_roli").IsRequired();
+                entity.Property(x => x.IdStopnia).HasColumnName("id_stop").IsRequired();
+                entity.Property(x => x.Imie).HasColumnName("imie").HasMaxLength(100).IsRequired();
+                entity.Property(x => x.Nazwisko).HasColumnName("nazwisko").HasMaxLength(100).IsRequired();
+                entity.Property(x => x.DataUrodzenia).HasColumnName("data_ur").IsRequired();
+                entity.Property(x => x.DataZatrudnienia).HasColumnName("data_zatr").IsRequired();
+                entity.Property(x => x.Telefon).HasColumnName("nr_tel").HasMaxLength(20);
+                entity.Property(x => x.Email).HasColumnName("email").HasMaxLength(255);
+
+                entity.HasOne(x => x.Rola)
+                    .WithMany(x => x.Pracownicy)
+                    .HasForeignKey(x => x.IdRoli)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(x => x.Stopien)
+                    .WithMany(x => x.Pracownicy)
+                    .HasForeignKey(x => x.IdStopnia)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            // Sprzedaz
+            modelBuilder.Entity<Sprzedaz>(entity =>
+            {
+                entity.ToTable("sprzedaz", table =>
+                {
+                    table.HasCheckConstraint("ck_sprzedaz_kwota", "kwota >= 0");
+                });
+
+                entity.HasKey(x => x.IdSprzedazy);
+
+                entity.Property(x => x.IdSprzedazy)
+                    .HasColumnName("id_sprzedazy")
+                    .ValueGeneratedOnAdd();
+
+                entity.Property(x => x.IdKlienta)
+                    .HasColumnName("id_klienta")
+                    .IsRequired();
+
+                entity.Property(x => x.IdSamochodu)
+                    .HasColumnName("id_samochodu")
+                    .IsRequired();
+
+                entity.Property(x => x.DataSprzedazy)
+                    .HasColumnName("data_sprzedazy")
+                    .IsRequired();
+
+                entity.Property(x => x.Kwota)
+                    .HasColumnName("kwota")
+                    .HasColumnType("numeric(12,2)")
+                    .IsRequired();
+
+                entity.Property(x => x.Status)
+                    .HasColumnName("status")
+                    .HasMaxLength(50)
+                    .IsRequired();
+
+                entity.Property(x => x.IdPracownika).HasColumnName("id_prac").IsRequired();
+
+                entity.HasOne(x => x.Pracownik)
+                    .WithMany(x => x.Sprzedaze)
+                    .HasForeignKey(x => x.IdPracownika)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                // Sprzedaz - Klient (1 klient : N sprzedaży)
+                entity.HasOne(x => x.Klient)
+                    .WithMany(x => x.Sprzedaze)
+                    .HasForeignKey(x => x.IdKlienta)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                // Sprzedaz - Samochod (1 samochód : N sprzedaży)
+                entity.HasOne(x => x.Samochod)
+                    .WithMany(x => x.Sprzedaze)
+                    .HasForeignKey(x => x.IdSamochodu)
                     .IsRequired()
                     .OnDelete(DeleteBehavior.Restrict);
             });
