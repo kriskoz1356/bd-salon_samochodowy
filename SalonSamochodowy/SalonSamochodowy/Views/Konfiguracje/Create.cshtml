@@ -1,0 +1,177 @@
+﻿@model SalonSamochodowy.Models.Konfiguracja
+
+@{
+    ViewData["Title"] = "Nowa konfiguracja";
+    var pozycje = ViewBag.PozycjeKonfiguratora as IEnumerable<dynamic> ?? Enumerable.Empty<dynamic>();
+    var grupy = pozycje.GroupBy(p => (string)p.Kategoria);
+    var zaznaczone = ViewBag.WybraneWyposazenie as HashSet<int> ?? new HashSet<int>();
+}
+
+<div class="container">
+    <div class="page-header">
+        <h1><i class="ti ti-car"></i> Nowa konfiguracja</h1>
+    </div>
+
+    <div class="form-card" style="max-width: 760px;">
+        <p class="text-muted mb-4">Uzupełnij dane konfiguracji</p>
+        <form asp-action="Create" id="konfiguracjaForm">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="IdModelu" class="form-label">Model</label>
+                    <select asp-for="IdModelu" class="form-select" asp-items="ViewBag.IdModelu"></select>
+                    <span asp-validation-for="IdModelu" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="IdSilnika" class="form-label">Silnik</label>
+                    <select asp-for="IdSilnika" class="form-select" asp-items="ViewBag.IdSilnika"></select>
+                    <span asp-validation-for="IdSilnika" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="IdKlienta" class="form-label">Klient</label>
+                    <select asp-for="IdKlienta" class="form-select" asp-items="ViewBag.IdKlienta"></select>
+                    <span asp-validation-for="IdKlienta" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Kolor" class="form-label">Kolor</label>
+                    <input asp-for="Kolor" class="form-control" placeholder="np. Czarny metalik" />
+                    <span asp-validation-for="Kolor" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Cena modelu (zł)</label>
+                    <input id="cenaModeluInput" class="form-control" readonly
+                           value="@(((decimal)ViewBag.CenaModelu).ToString("N2"))" />
+                    <div class="form-text">Cena silnika jest doliczana automatycznie.</div>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="DataUtworzenia" class="form-label">Data utworzenia</label>
+                    <input asp-for="DataUtworzenia" class="form-control" />
+                    <span asp-validation-for="DataUtworzenia" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <hr class="my-4" />
+
+            <div>
+                <label class="form-label d-block mb-2">Wyposażenie dodatkowe</label>
+
+                @if (!pozycje.Any())
+                {
+                    <div class="text-muted small">Brak pozycji wyposażenia w bazie.</div>
+                }
+                else
+                {
+                    @foreach (var grupa in grupy)
+                    {
+                        <div class="mb-3 p-3 border rounded" style="background-color: #f8f9fa;">
+                            <div class="fw-semibold mb-2 small text-uppercase text-muted">@grupa.Key</div>
+                            <div class="row g-2">
+                                @foreach (var item in grupa)
+                                {
+                                    int idW = item.IdWyposazenia;
+                                    bool dostepne = item.Dostepnosc;
+                                    decimal cena = item.Cena;
+
+                                    <div class="col-md-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input wypos-checkbox"
+                                                   type="checkbox"
+                                                   name="wybraneWyposazenie"
+                                                   value="@idW"
+                                                   id="wypos_@idW"
+                                                   data-cena="@cena.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                                            @(zaznaczone.Contains(idW) ? "checked" : null)
+                                            @(!dostepne ? "disabled" : null) />
+                                            <label class="form-check-label @(!dostepne ? "text-muted" : "")" for="wypos_@idW">
+                                                @item.Nazwa
+                                                <span class="text-muted">(+@cena.ToString("N2") zł)</span>
+                                                @if (!dostepne)
+                                                {
+                                                    <span class="badge bg-secondary ms-1">Niedostępne</span>
+                                                }
+                                            </label>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+
+            <div class="mt-4 p-3 rounded border d-flex justify-content-between align-items-center" style="background-color: #f8f9fb;">
+                <div>
+                    <div class="small text-muted">Podsumowanie konfiguracji</div>
+                    <div class="small text-muted">
+                        Baza: <span id="podsumowanieBaza">0,00 zł</span> +
+                        Wyposażenie: <span id="podsumowanieWypos">0,00 zł</span>
+                    </div>
+                </div>
+                <div class="text-end">
+                    <div class="small text-muted">Suma całkowita</div>
+                    <div class="fs-5 fw-bold text-dark" id="sumaCalkowita">0,00 zł</div>
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn-salon primary">
+                    <i class="ti ti-check"></i> Zapisz konfigurację
+                </button>
+                <a asp-action="Index" class="btn-salon secondary">Anuluj</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        (function () {
+            const cenaModelu = @Html.Raw(((decimal)ViewBag.CenaModelu).ToString(System.Globalization.CultureInfo.InvariantCulture));
+            const cenySilnikow = @Html.Raw(System.Text.Json.JsonSerializer.Serialize((Dictionary<int, decimal>)ViewBag.CenySilnikow));
+            const silnikSelect = document.getElementById('IdSilnika');
+            const checkboxes = document.querySelectorAll('.wypos-checkbox');
+            const podsumowanieBaza = document.getElementById('podsumowanieBaza');
+            const podsumowanieWypos = document.getElementById('podsumowanieWypos');
+            const sumaCalkowita = document.getElementById('sumaCalkowita');
+            const modelSelect = document.getElementById('IdModelu');
+
+            function formatPLN(val) {
+                return val.toLocaleString('pl-PL', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }) + ' zł';
+            }
+
+            function przeliczSume() {
+                const baza = cenaModelu + (cenySilnikow[silnikSelect?.value] || 0);
+
+                let wypos = 0;
+                checkboxes.forEach(cb => {
+                    if (cb.checked && !cb.disabled) {
+                        wypos += parseFloat(cb.dataset.cena) || 0;
+                    }
+                });
+
+                podsumowanieBaza.textContent = formatPLN(baza);
+                podsumowanieWypos.textContent = formatPLN(wypos);
+                sumaCalkowita.textContent = formatPLN(baza + wypos);
+            }
+
+            silnikSelect?.addEventListener('change', przeliczSume);
+            checkboxes.forEach(cb => cb.addEventListener('change', przeliczSume));
+
+            // Przy zmianie modelu zachowujemy wpisane dotychczas pola w URL lub odświeżamy listę opcji
+            modelSelect?.addEventListener('change', function () {
+                const url = new URL('@Url.Action("Create", "Konfiguracje")', window.location.origin);
+                url.searchParams.set('idModelu', this.value);
+                window.location.href = url.toString();
+            });
+
+            przeliczSume();
+        })();
+    </script>
+}

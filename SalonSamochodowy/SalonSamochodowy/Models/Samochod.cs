@@ -28,5 +28,7 @@ namespace SalonSamochodowy.Models
         public Status Status { get; set; } = null!;
 
         public ICollection<Sprzedaz> Sprzedaze { get; set; } = new List<Sprzedaz>();
+
+        public ICollection<SamochodWyposazenie> SamochodWyposazenia { get; set; } = new List<SamochodWyposazenie>();
     }
 }

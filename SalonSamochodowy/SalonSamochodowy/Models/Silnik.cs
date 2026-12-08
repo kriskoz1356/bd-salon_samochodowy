@@ -14,5 +14,8 @@
 
         public ICollection<Samochod> Samochody { get; set; }
             = new List<Samochod>();
+
+        public ICollection<Konfiguracja> Konfiguracje { get; set; }
+            = new List<Konfiguracja>();
     }
 }

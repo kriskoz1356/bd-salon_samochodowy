@@ -1,0 +1,54 @@
+﻿@model IEnumerable<SalonSamochodowy.Models.Konfiguracja>
+
+@{
+    ViewData["Title"] = "Konfiguracje";
+}
+
+<div class="container">
+    <div class="page-header">
+        <h1><i class="ti ti-car"></i> Konfiguracje</h1>
+        <a asp-action="Create" class="btn-salon primary">
+            <i class="ti ti-plus"></i> Nowa konfiguracja
+        </a>
+    </div>
+
+    <div class="table-card">
+        <table class="table table-salon">
+            <thead>
+                <tr>
+                    <th>Model</th>
+                    <th>Silnik</th>
+                    <th>Klient</th>
+                    <th>Kolor</th>
+                    <th>Cena</th>
+                    <th>Data utworzenia</th>
+                    <th class="text-end">Akcje</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Model?.Nazwa</td>
+                        <td>@item.Silnik?.Paliwo (@item.Silnik?.Moc KM)</td>
+                        <td>@item.Klient?.Imie @item.Klient?.Nazwisko</td>
+                        <td>@item.Kolor</td>
+                        <td>@item.Cena.ToString("N2") zł</td>
+                        <td>@item.DataUtworzenia.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@item.IdKonfiguracji" class="btn-action view" title="Szczegóły">
+                                <i class="ti ti-eye"></i>
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@item.IdKonfiguracji" class="btn-action edit" title="Edytuj">
+                                <i class="ti ti-pencil"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.IdKonfiguracji" class="btn-action delete" title="Usuń">
+                                <i class="ti ti-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

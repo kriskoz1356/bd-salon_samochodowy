@@ -14,5 +14,9 @@
 
 
         public ICollection<Sprzedaz> Sprzedaze { get; set;} = new List<Sprzedaz>();
+
+        public ICollection<Konfiguracja> Konfiguracje { get; set; } = new List<Konfiguracja>();
+
+        public ICollection<Serwis> Serwisy { get; set; } = new List<Serwis>();
     }
 }

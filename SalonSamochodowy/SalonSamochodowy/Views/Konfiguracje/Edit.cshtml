@@ -1,0 +1,59 @@
+﻿@model SalonSamochodowy.Models.Konfiguracja
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Konfiguracja</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="IdKonfiguracji" />
+            <div class="form-group">
+                <label asp-for="IdModelu" class="control-label"></label>
+                <select asp-for="IdModelu" class="form-control" asp-items="ViewBag.IdModelu"></select>
+                <span asp-validation-for="IdModelu" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IdSilnika" class="control-label"></label>
+                <select asp-for="IdSilnika" class="form-control" asp-items="ViewBag.IdSilnika"></select>
+                <span asp-validation-for="IdSilnika" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IdKlienta" class="control-label"></label>
+                <select asp-for="IdKlienta" class="form-control" asp-items="ViewBag.IdKlienta"></select>
+                <span asp-validation-for="IdKlienta" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Kolor" class="control-label"></label>
+                <input asp-for="Kolor" class="form-control" />
+                <span asp-validation-for="Kolor" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Cena" class="control-label"></label>
+                <input asp-for="Cena" class="form-control" />
+                <span asp-validation-for="Cena" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DataUtworzenia" class="control-label"></label>
+                <input asp-for="DataUtworzenia" class="form-control" />
+                <span asp-validation-for="DataUtworzenia" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

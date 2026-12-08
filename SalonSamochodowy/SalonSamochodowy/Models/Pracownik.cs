@@ -18,5 +18,8 @@
 
         public ICollection<Sprzedaz> Sprzedaze { get; set; } = new List<Sprzedaz>();
 
+        public ICollection<Serwis> SerwisyJakoSerwisant { get; set; } = new List<Serwis>();
+
+        public ICollection<Serwis> SerwisyJakoSprzedawca { get; set; } = new List<Serwis>();
     }
 }

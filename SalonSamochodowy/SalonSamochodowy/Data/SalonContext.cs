@@ -21,7 +21,14 @@ namespace SalonSamochodowy.Data
         public DbSet<Stopien> Stopnie => Set<Stopien>();
         public DbSet<Pracownik> Pracownicy => Set<Pracownik>();
         public DbSet<Sprzedaz> Sprzedaze => Set<Sprzedaz>();
-    
+        public DbSet<KategoriaWyposazenia> KategoriaWyposazenia => Set<KategoriaWyposazenia>();
+        public DbSet<Wyposazenie> Wyposazenie => Set<Wyposazenie>();
+        public DbSet<ModelWyposazenie> ModelWyposazenie => Set<ModelWyposazenie>();
+        public DbSet<Konfiguracja> Konfiguracje => Set<Konfiguracja>();
+        public DbSet<KonfiguracjaWyposazenie> KonfiguracjeWyposazenia => Set<KonfiguracjaWyposazenie>();
+        public DbSet<SamochodWyposazenie> SamochodWyposazenie => Set<SamochodWyposazenie>();
+        public DbSet<Serwis> Serwis => Set<Serwis>();
+        public DbSet<SerwisPomoc> SerwisPomoc => Set<SerwisPomoc>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -314,6 +321,200 @@ namespace SalonSamochodowy.Data
                 entity.HasOne(x => x.Samochod)
                     .WithMany(x => x.Sprzedaze)
                     .HasForeignKey(x => x.IdSamochodu)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            // KategoriaWyposazenia
+            modelBuilder.Entity<KategoriaWyposazenia>(entity =>
+            {
+                entity.ToTable("kategoria_wyposazenia");
+                entity.HasKey(x => x.IdKategorii);
+                entity.Property(x => x.IdKategorii).HasColumnName("id_kategorii").ValueGeneratedOnAdd();
+                entity.Property(x => x.Nazwa).HasColumnName("nazwa").HasMaxLength(100).IsRequired();
+            });
+
+            // Wyposazenie
+            modelBuilder.Entity<Wyposazenie>(entity =>
+            {
+                entity.ToTable("wyposazenie");
+                entity.HasKey(x => x.IdWyposazenia);
+                entity.Property(x => x.IdWyposazenia).HasColumnName("id_wypos").ValueGeneratedOnAdd();
+                entity.Property(x => x.IdKategorii).HasColumnName("id_kategorii").IsRequired();
+                entity.Property(x => x.Nazwa).HasColumnName("nazwa").HasMaxLength(150).IsRequired();
+                entity.Property(x => x.Opis).HasColumnName("opis");
+                entity.Property(x => x.Cena).HasColumnName("cena").HasColumnType("numeric(12,2)").IsRequired();
+
+                entity.HasOne(x => x.KategoriaWyposazenia)
+                    .WithMany(x => x.Wyposazenia)
+                    .HasForeignKey(x => x.IdKategorii)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            // ModelWyposazenie
+            modelBuilder.Entity<ModelWyposazenie>(entity =>
+            {
+                entity.ToTable("model_wyposaz");
+                entity.HasKey(x => new { x.IdModelu, x.IdWyposazenia });
+                entity.Property(x => x.IdModelu).HasColumnName("id_modelu");
+                entity.Property(x => x.IdWyposazenia).HasColumnName("id_wypos");
+                entity.Property(x => x.Cena).HasColumnName("cena").HasColumnType("numeric(12,2)").IsRequired();
+                entity.Property(x => x.Dostepnosc).HasColumnName("dostepnosc").IsRequired();
+
+                entity.HasOne(x => x.Model)
+                    .WithMany(x => x.ModelWyposazenia)
+                    .HasForeignKey(x => x.IdModelu)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(x => x.Wyposazenie)
+                    .WithMany(x => x.ModelWyposazenia)
+                    .HasForeignKey(x => x.IdWyposazenia)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            // Konfiguracja
+            modelBuilder.Entity<Konfiguracja>(entity =>
+            {
+                entity.ToTable("konfiguracja");
+                entity.HasKey(x => x.IdKonfiguracji);
+                entity.Property(x => x.IdKonfiguracji).HasColumnName("id_konfig").ValueGeneratedOnAdd();
+                entity.Property(x => x.IdModelu).HasColumnName("id_modelu").IsRequired();
+                entity.Property(x => x.IdSilnika).HasColumnName("id_silnika").IsRequired();
+                entity.Property(x => x.IdKlienta).HasColumnName("id_klienta").IsRequired();
+                entity.Property(x => x.Kolor).HasColumnName("kolor").HasMaxLength(50).IsRequired();
+                entity.Property(x => x.Cena).HasColumnName("cena").HasColumnType("numeric(12,2)").IsRequired();
+                entity.Property(x => x.DataUtworzenia).HasColumnName("data_utw").IsRequired();
+
+                entity.HasOne(x => x.Model)
+                    .WithMany(x => x.Konfiguracje)
+                    .HasForeignKey(x => x.IdModelu)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(x => x.Silnik)
+                    .WithMany(x => x.Konfiguracje)
+                    .HasForeignKey(x => x.IdSilnika)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(x => x.Klient)
+                    .WithMany(x => x.Konfiguracje)
+                    .HasForeignKey(x => x.IdKlienta)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            // KonfiguracjaWyposazenie
+            modelBuilder.Entity<KonfiguracjaWyposazenie>(entity =>
+            {
+                entity.ToTable("konfiguracja_wyposaz");
+                entity.HasKey(x => new { x.IdKonfiguracji, x.IdWyposazenia });
+                entity.Property(x => x.IdKonfiguracji).HasColumnName("id_konfig");
+                entity.Property(x => x.IdWyposazenia).HasColumnName("id_wypos");
+                entity.Property(x => x.Cena).HasColumnName("cena").HasColumnType("numeric(12,2)").IsRequired();
+
+                entity.HasOne(x => x.Konfiguracja)
+                    .WithMany(x => x.KonfiguracjaWyposazenia)
+                    .HasForeignKey(x => x.IdKonfiguracji)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(x => x.Wyposazenie)
+                    .WithMany(x => x.KonfiguracjaWyposazenia)
+                    .HasForeignKey(x => x.IdWyposazenia)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            // SamochodWyposazenie
+            modelBuilder.Entity<SamochodWyposazenie>(entity =>
+            {
+                entity.ToTable("samochod_wyposaz");
+                entity.HasKey(x => new { x.IdSamochodu, x.IdWyposazenia });
+                entity.Property(x => x.IdSamochodu).HasColumnName("id_samochodu");
+                entity.Property(x => x.IdWyposazenia).HasColumnName("id_wypos");
+                entity.Property(x => x.Cena).HasColumnName("cena").HasColumnType("numeric(12,2)").IsRequired();
+
+                entity.HasOne(x => x.Samochod)
+                    .WithMany(x => x.SamochodWyposazenia)
+                    .HasForeignKey(x => x.IdSamochodu)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(x => x.Wyposazenie)
+                    .WithMany(x => x.SamochodWyposazenia)
+                    .HasForeignKey(x => x.IdWyposazenia)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            // Serwis
+            modelBuilder.Entity<Serwis>(entity =>
+            {
+                entity.ToTable("serwis");
+                entity.HasKey(x => x.IdSerwisu);
+                entity.Property(x => x.IdSerwisu).HasColumnName("id_serwisu").ValueGeneratedOnAdd();
+                entity.Property(x => x.IdPracownikaSerwis).HasColumnName("id_prac_ser").IsRequired();
+                entity.Property(x => x.IdPracownikaSprzedaz).HasColumnName("id_prac_spr").IsRequired();
+                entity.Property(x => x.IdKlienta).HasColumnName("id_klienta").IsRequired();
+                entity.Property(x => x.IdSamochodu).HasColumnName("id_samochodu");
+                entity.Property(x => x.VinObcy).HasColumnName("vin_obcy").HasMaxLength(17);
+                entity.Property(x => x.ModelObcy).HasColumnName("model_obcy").HasMaxLength(100);
+                entity.Property(x => x.NrRejestracyjnyObcy).HasColumnName("nr_rejestr_obcy").HasMaxLength(15);
+                entity.Property(x => x.DataRozpoczecia).HasColumnName("data_rozp").IsRequired();
+                entity.Property(x => x.DataZakonczenia).HasColumnName("data_zak");
+                entity.Property(x => x.Opis).HasColumnName("opis");
+                entity.Property(x => x.Status).HasColumnName("status").HasMaxLength(50).IsRequired();
+
+                entity.HasOne(x => x.PracownikSerwis)
+                    .WithMany(x => x.SerwisyJakoSerwisant)
+                    .HasForeignKey(x => x.IdPracownikaSerwis)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(x => x.PracownikSprzedaz)
+                    .WithMany(x => x.SerwisyJakoSprzedawca)
+                    .HasForeignKey(x => x.IdPracownikaSprzedaz)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(x => x.Klient)
+                    .WithMany(x => x.Serwisy)
+                    .HasForeignKey(x => x.IdKlienta)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(x => x.Samochod)
+                    .WithMany()
+                    .HasForeignKey(x => x.IdSamochodu)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            // SerwisPomoc
+            modelBuilder.Entity<SerwisPomoc>(entity =>
+            {
+                entity.ToTable("serwis_pomoc");
+                entity.HasKey(x => x.IdSerwisPomoc);
+                entity.Property(x => x.IdSerwisPomoc).HasColumnName("id_serw_pom").ValueGeneratedOnAdd();
+                entity.Property(x => x.IdSerwisu).HasColumnName("id_serwisu").IsRequired();
+                entity.Property(x => x.IdWyposazenia).HasColumnName("id_wypos").IsRequired();
+                entity.Property(x => x.Typ).HasColumnName("typ").HasMaxLength(50).IsRequired();
+                entity.Property(x => x.Nazwa).HasColumnName("nazwa").HasMaxLength(150).IsRequired();
+                entity.Property(x => x.Ilosc).HasColumnName("ilosc").IsRequired();
+                entity.Property(x => x.Cena).HasColumnName("cena").HasColumnType("numeric(12,2)").IsRequired();
+
+                entity.HasOne(x => x.Serwis)
+                    .WithMany(x => x.SerwisPomoc)
+                    .HasForeignKey(x => x.IdSerwisu)
+                    .IsRequired()
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(x => x.Wyposazenie)
+                    .WithMany(x => x.SerwisPomoc)
+                    .HasForeignKey(x => x.IdWyposazenia)
                     .IsRequired()
                     .OnDelete(DeleteBehavior.Restrict);
             });

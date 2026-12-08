@@ -22,6 +22,26 @@ namespace SalonSamochodowy.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("SalonSamochodowy.Models.KategoriaWyposazenia", b =>
+                {
+                    b.Property<int>("IdKategorii")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id_kategorii");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("IdKategorii"));
+
+                    b.Property<string>("Nazwa")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("nazwa");
+
+                    b.HasKey("IdKategorii");
+
+                    b.ToTable("kategoria_wyposazenia", (string)null);
+                });
+
             modelBuilder.Entity("SalonSamochodowy.Models.Klient", b =>
                 {
                     b.Property<int>("Id")
@@ -58,6 +78,73 @@ namespace SalonSamochodowy.Migrations
                     b.ToTable("klient", (string)null);
                 });
 
+            modelBuilder.Entity("SalonSamochodowy.Models.Konfiguracja", b =>
+                {
+                    b.Property<int>("IdKonfiguracji")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id_konfig");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("IdKonfiguracji"));
+
+                    b.Property<decimal>("Cena")
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("cena");
+
+                    b.Property<DateTime>("DataUtworzenia")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("data_utw");
+
+                    b.Property<int>("IdKlienta")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_klienta");
+
+                    b.Property<int>("IdModelu")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_modelu");
+
+                    b.Property<int>("IdSilnika")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_silnika");
+
+                    b.Property<string>("Kolor")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("kolor");
+
+                    b.HasKey("IdKonfiguracji");
+
+                    b.HasIndex("IdKlienta");
+
+                    b.HasIndex("IdModelu");
+
+                    b.HasIndex("IdSilnika");
+
+                    b.ToTable("konfiguracja", (string)null);
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.KonfiguracjaWyposazenie", b =>
+                {
+                    b.Property<int>("IdKonfiguracji")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_konfig");
+
+                    b.Property<int>("IdWyposazenia")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_wypos");
+
+                    b.Property<decimal>("Cena")
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("cena");
+
+                    b.HasKey("IdKonfiguracji", "IdWyposazenia");
+
+                    b.HasIndex("IdWyposazenia");
+
+                    b.ToTable("konfiguracja_wyposaz", (string)null);
+                });
+
             modelBuilder.Entity("SalonSamochodowy.Models.Model", b =>
                 {
                     b.Property<int>("IdModelu")
@@ -82,6 +169,31 @@ namespace SalonSamochodowy.Migrations
                     b.HasKey("IdModelu");
 
                     b.ToTable("model", (string)null);
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.ModelWyposazenie", b =>
+                {
+                    b.Property<int>("IdModelu")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_modelu");
+
+                    b.Property<int>("IdWyposazenia")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_wypos");
+
+                    b.Property<decimal>("Cena")
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("cena");
+
+                    b.Property<bool>("Dostepnosc")
+                        .HasColumnType("boolean")
+                        .HasColumnName("dostepnosc");
+
+                    b.HasKey("IdModelu", "IdWyposazenia");
+
+                    b.HasIndex("IdWyposazenia");
+
+                    b.ToTable("model_wyposaz", (string)null);
                 });
 
             modelBuilder.Entity("SalonSamochodowy.Models.Pracownik", b =>
@@ -226,6 +338,144 @@ namespace SalonSamochodowy.Migrations
                         });
                 });
 
+            modelBuilder.Entity("SalonSamochodowy.Models.SamochodWyposazenie", b =>
+                {
+                    b.Property<int>("IdSamochodu")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_samochodu");
+
+                    b.Property<int>("IdWyposazenia")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_wypos");
+
+                    b.Property<decimal>("Cena")
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("cena");
+
+                    b.HasKey("IdSamochodu", "IdWyposazenia");
+
+                    b.HasIndex("IdWyposazenia");
+
+                    b.ToTable("samochod_wyposaz", (string)null);
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.Serwis", b =>
+                {
+                    b.Property<int>("IdSerwisu")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id_serwisu");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("IdSerwisu"));
+
+                    b.Property<DateOnly>("DataRozpoczecia")
+                        .HasColumnType("date")
+                        .HasColumnName("data_rozp");
+
+                    b.Property<DateOnly?>("DataZakonczenia")
+                        .HasColumnType("date")
+                        .HasColumnName("data_zak");
+
+                    b.Property<int>("IdKlienta")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_klienta");
+
+                    b.Property<int>("IdPracownikaSerwis")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_prac_ser");
+
+                    b.Property<int>("IdPracownikaSprzedaz")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_prac_spr");
+
+                    b.Property<int?>("IdSamochodu")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_samochodu");
+
+                    b.Property<string>("ModelObcy")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("model_obcy");
+
+                    b.Property<string>("NrRejestracyjnyObcy")
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("nr_rejestr_obcy");
+
+                    b.Property<string>("Opis")
+                        .HasColumnType("text")
+                        .HasColumnName("opis");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("status");
+
+                    b.Property<string>("VinObcy")
+                        .HasMaxLength(17)
+                        .HasColumnType("character varying(17)")
+                        .HasColumnName("vin_obcy");
+
+                    b.HasKey("IdSerwisu");
+
+                    b.HasIndex("IdKlienta");
+
+                    b.HasIndex("IdPracownikaSerwis");
+
+                    b.HasIndex("IdPracownikaSprzedaz");
+
+                    b.HasIndex("IdSamochodu");
+
+                    b.ToTable("serwis", (string)null);
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.SerwisPomoc", b =>
+                {
+                    b.Property<int>("IdSerwisPomoc")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id_serw_pom");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("IdSerwisPomoc"));
+
+                    b.Property<decimal>("Cena")
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("cena");
+
+                    b.Property<int>("IdSerwisu")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_serwisu");
+
+                    b.Property<int>("IdWyposazenia")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_wypos");
+
+                    b.Property<int>("Ilosc")
+                        .HasColumnType("integer")
+                        .HasColumnName("ilosc");
+
+                    b.Property<string>("Nazwa")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("nazwa");
+
+                    b.Property<string>("Typ")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("typ");
+
+                    b.HasKey("IdSerwisPomoc");
+
+                    b.HasIndex("IdSerwisu");
+
+                    b.HasIndex("IdWyposazenia");
+
+                    b.ToTable("serwis_pomoc", (string)null);
+                });
+
             modelBuilder.Entity("SalonSamochodowy.Models.Silnik", b =>
                 {
                     b.Property<int>("IdSilnika")
@@ -349,6 +599,105 @@ namespace SalonSamochodowy.Migrations
                     b.ToTable("stopien", (string)null);
                 });
 
+            modelBuilder.Entity("SalonSamochodowy.Models.Wyposazenie", b =>
+                {
+                    b.Property<int>("IdWyposazenia")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id_wypos");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("IdWyposazenia"));
+
+                    b.Property<decimal>("Cena")
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("cena");
+
+                    b.Property<int>("IdKategorii")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_kategorii");
+
+                    b.Property<string>("Nazwa")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("nazwa");
+
+                    b.Property<string>("Opis")
+                        .HasColumnType("text")
+                        .HasColumnName("opis");
+
+                    b.HasKey("IdWyposazenia");
+
+                    b.HasIndex("IdKategorii");
+
+                    b.ToTable("wyposazenie", (string)null);
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.Konfiguracja", b =>
+                {
+                    b.HasOne("SalonSamochodowy.Models.Klient", "Klient")
+                        .WithMany("Konfiguracje")
+                        .HasForeignKey("IdKlienta")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SalonSamochodowy.Models.Model", "Model")
+                        .WithMany("Konfiguracje")
+                        .HasForeignKey("IdModelu")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SalonSamochodowy.Models.Silnik", "Silnik")
+                        .WithMany("Konfiguracje")
+                        .HasForeignKey("IdSilnika")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Klient");
+
+                    b.Navigation("Model");
+
+                    b.Navigation("Silnik");
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.KonfiguracjaWyposazenie", b =>
+                {
+                    b.HasOne("SalonSamochodowy.Models.Konfiguracja", "Konfiguracja")
+                        .WithMany("KonfiguracjaWyposazenia")
+                        .HasForeignKey("IdKonfiguracji")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SalonSamochodowy.Models.Wyposazenie", "Wyposazenie")
+                        .WithMany("KonfiguracjaWyposazenia")
+                        .HasForeignKey("IdWyposazenia")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Konfiguracja");
+
+                    b.Navigation("Wyposazenie");
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.ModelWyposazenie", b =>
+                {
+                    b.HasOne("SalonSamochodowy.Models.Model", "Model")
+                        .WithMany("ModelWyposazenia")
+                        .HasForeignKey("IdModelu")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SalonSamochodowy.Models.Wyposazenie", "Wyposazenie")
+                        .WithMany("ModelWyposazenia")
+                        .HasForeignKey("IdWyposazenia")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Model");
+
+                    b.Navigation("Wyposazenie");
+                });
+
             modelBuilder.Entity("SalonSamochodowy.Models.Pracownik", b =>
                 {
                     b.HasOne("SalonSamochodowy.Models.Rola", "Rola")
@@ -395,6 +744,78 @@ namespace SalonSamochodowy.Migrations
                     b.Navigation("Status");
                 });
 
+            modelBuilder.Entity("SalonSamochodowy.Models.SamochodWyposazenie", b =>
+                {
+                    b.HasOne("SalonSamochodowy.Models.Samochod", "Samochod")
+                        .WithMany("SamochodWyposazenia")
+                        .HasForeignKey("IdSamochodu")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SalonSamochodowy.Models.Wyposazenie", "Wyposazenie")
+                        .WithMany("SamochodWyposazenia")
+                        .HasForeignKey("IdWyposazenia")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Samochod");
+
+                    b.Navigation("Wyposazenie");
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.Serwis", b =>
+                {
+                    b.HasOne("SalonSamochodowy.Models.Klient", "Klient")
+                        .WithMany("Serwisy")
+                        .HasForeignKey("IdKlienta")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SalonSamochodowy.Models.Pracownik", "PracownikSerwis")
+                        .WithMany("SerwisyJakoSerwisant")
+                        .HasForeignKey("IdPracownikaSerwis")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SalonSamochodowy.Models.Pracownik", "PracownikSprzedaz")
+                        .WithMany("SerwisyJakoSprzedawca")
+                        .HasForeignKey("IdPracownikaSprzedaz")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SalonSamochodowy.Models.Samochod", "Samochod")
+                        .WithMany()
+                        .HasForeignKey("IdSamochodu")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Klient");
+
+                    b.Navigation("PracownikSerwis");
+
+                    b.Navigation("PracownikSprzedaz");
+
+                    b.Navigation("Samochod");
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.SerwisPomoc", b =>
+                {
+                    b.HasOne("SalonSamochodowy.Models.Serwis", "Serwis")
+                        .WithMany("SerwisPomoc")
+                        .HasForeignKey("IdSerwisu")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SalonSamochodowy.Models.Wyposazenie", "Wyposazenie")
+                        .WithMany("SerwisPomoc")
+                        .HasForeignKey("IdWyposazenia")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Serwis");
+
+                    b.Navigation("Wyposazenie");
+                });
+
             modelBuilder.Entity("SalonSamochodowy.Models.Sprzedaz", b =>
                 {
                     b.HasOne("SalonSamochodowy.Models.Klient", "Klient")
@@ -422,18 +843,51 @@ namespace SalonSamochodowy.Migrations
                     b.Navigation("Samochod");
                 });
 
+            modelBuilder.Entity("SalonSamochodowy.Models.Wyposazenie", b =>
+                {
+                    b.HasOne("SalonSamochodowy.Models.KategoriaWyposazenia", "KategoriaWyposazenia")
+                        .WithMany("Wyposazenia")
+                        .HasForeignKey("IdKategorii")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("KategoriaWyposazenia");
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.KategoriaWyposazenia", b =>
+                {
+                    b.Navigation("Wyposazenia");
+                });
+
             modelBuilder.Entity("SalonSamochodowy.Models.Klient", b =>
                 {
+                    b.Navigation("Konfiguracje");
+
+                    b.Navigation("Serwisy");
+
                     b.Navigation("Sprzedaze");
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.Konfiguracja", b =>
+                {
+                    b.Navigation("KonfiguracjaWyposazenia");
                 });
 
             modelBuilder.Entity("SalonSamochodowy.Models.Model", b =>
                 {
+                    b.Navigation("Konfiguracje");
+
+                    b.Navigation("ModelWyposazenia");
+
                     b.Navigation("Samochody");
                 });
 
             modelBuilder.Entity("SalonSamochodowy.Models.Pracownik", b =>
                 {
+                    b.Navigation("SerwisyJakoSerwisant");
+
+                    b.Navigation("SerwisyJakoSprzedawca");
+
                     b.Navigation("Sprzedaze");
                 });
 
@@ -444,11 +898,20 @@ namespace SalonSamochodowy.Migrations
 
             modelBuilder.Entity("SalonSamochodowy.Models.Samochod", b =>
                 {
+                    b.Navigation("SamochodWyposazenia");
+
                     b.Navigation("Sprzedaze");
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.Serwis", b =>
+                {
+                    b.Navigation("SerwisPomoc");
                 });
 
             modelBuilder.Entity("SalonSamochodowy.Models.Silnik", b =>
                 {
+                    b.Navigation("Konfiguracje");
+
                     b.Navigation("Samochody");
                 });
 
@@ -460,6 +923,17 @@ namespace SalonSamochodowy.Migrations
             modelBuilder.Entity("SalonSamochodowy.Models.Stopien", b =>
                 {
                     b.Navigation("Pracownicy");
+                });
+
+            modelBuilder.Entity("SalonSamochodowy.Models.Wyposazenie", b =>
+                {
+                    b.Navigation("KonfiguracjaWyposazenia");
+
+                    b.Navigation("ModelWyposazenia");
+
+                    b.Navigation("SamochodWyposazenia");
+
+                    b.Navigation("SerwisPomoc");
                 });
 #pragma warning restore 612, 618
         }
